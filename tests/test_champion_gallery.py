@@ -7,8 +7,8 @@ import time
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
-from PySide6.QtCore import QBuffer, QIODevice, Qt
-from PySide6.QtGui import QImage
+from PySide6.QtCore import QBuffer, QIODevice, QSize, Qt
+from PySide6.QtGui import QImage, QResizeEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -177,7 +177,14 @@ def test_refresh_keeps_columns_and_resize_reflows(application, tmp_path, monkeyp
         )
         assert position[:2] == (1, 0)
 
-        window.resize(700, 650)
+        # Headless window managers may clamp or ignore top-level resizes.
+        # Supply a narrower viewport width and exercise the resize event path.
+        scroll = window.gallery.scroll
+        narrower_width = max(1, scroll.width() - 300)
+        monkeypatch.setattr(scroll, "width", lambda: narrower_width)
+        application.sendEvent(
+            scroll, QResizeEvent(QSize(narrower_width, scroll.height()), scroll.size())
+        )
         deadline = time.monotonic() + 5
         while window.gallery._columns >= columns and time.monotonic() < deadline:
             application.processEvents()
