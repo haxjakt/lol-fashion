@@ -162,6 +162,12 @@ directory. Set `LOL_COLLECTION_DATA_DIR` to an absolute directory to override
 that location. To move a collection between machines, use Export Collection
 and Import Collection.
 
+The **Portable builds** GitHub Actions workflow runs tests and builds ZIPs on
+native Linux and Windows runners when `prep_100` is pushed. Download
+`LoLCollectionManager-linux` or `LoLCollectionManager-windows` from the
+workflow run's **Artifacts** section. Each artifact contains the portable ZIP.
+The workflow also supports manual dispatch when available in GitHub Actions.
+
 ## Development
 
 Install the runtime and test dependencies together
