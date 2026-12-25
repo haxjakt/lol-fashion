@@ -13,9 +13,10 @@ from uuid import uuid4
 import httpx
 
 from app.models.catalog import Champion, Skin
+from app.paths import CACHE_ROOT
 
 BASE_URL = "https://ddragon.leagueoflegends.com"
-DEFAULT_CACHE = Path(__file__).resolve().parents[2] / "cache" / "data_dragon"
+DEFAULT_CACHE = CACHE_ROOT / "data_dragon"
 logger = logging.getLogger(__name__)
 
 

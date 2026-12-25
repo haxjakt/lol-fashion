@@ -4,12 +4,13 @@ import sqlite3
 from pathlib import Path
 from uuid import uuid4
 
+from app.paths import DATABASE_PATH
 from app.models.collection import Account, AccountType, SkinStatus
 from app.models.sharing import SharedAccount
 from app.models.skin_sets import SkinSet
 from app.storage.skin_set_store import SkinSetStore
 
-DEFAULT_DATABASE = Path(__file__).resolve().parents[2] / "data" / "collections.sqlite3"
+DEFAULT_DATABASE = DATABASE_PATH
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS accounts (

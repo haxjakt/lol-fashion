@@ -1,10 +1,10 @@
 """Application icon shared by windows and the desktop shell."""
 
-from pathlib import Path
-
 from PySide6.QtGui import QIcon
 
-ASSETS = Path(__file__).resolve().parents[2] / "assets"
+from app.paths import RESOURCE_ROOT
+
+ASSETS = RESOURCE_ROOT / "assets"
 
 
 def application_icon() -> QIcon:

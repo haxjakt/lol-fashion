@@ -1,0 +1,3 @@
+# Install on each target OS before running: python tools/build_portable.py
+-r requirements.txt
+PyInstaller>=6,<7

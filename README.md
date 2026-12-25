@@ -137,6 +137,31 @@ The catalog comes from [Riot's Data Dragon](https://developer.riotgames.com/docs
 [CommunityDragon](https://github.com/communitydragon/docs/blob/master/assets.md)
 supplies skin tiles, chroma colors and skin-line metadata.
 
+## Portable builds
+
+A portable ZIP contains the application folder and its bundled Python and Qt
+dependencies. Extract the whole ZIP and launch `LoLCollectionManager.exe` on
+Windows or `LoLCollectionManager` on Linux. Keep the executable and its
+supporting files together.
+
+Build on the target operating system. PyInstaller does not cross-compile
+Windows builds from Linux or Linux builds from Windows.
+
+```bash
+python -m pip install -r requirements-build.txt
+python tools/build_portable.py
+```
+
+The ZIP is written to `dist/`. The extracted application's editable stylesheet
+is in `themes/default.qss`. Linux builds require a compatible system and
+desktop libraries. Building on an older supported Linux distribution generally
+improves compatibility with newer distributions.
+
+Bundled builds store collections and caches in the user's application-data
+directory. Set `LOL_COLLECTION_DATA_DIR` to an absolute directory to override
+that location. To move a collection between machines, use Export Collection
+and Import Collection.
+
 ## Development
 
 Install the runtime and test dependencies together

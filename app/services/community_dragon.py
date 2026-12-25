@@ -9,9 +9,10 @@ from uuid import uuid4
 import httpx
 
 from app.models.chromas import ChromaColor
+from app.paths import CACHE_ROOT
 
 BASE_URL = "https://raw.communitydragon.org"
-DEFAULT_CACHE = Path(__file__).resolve().parents[2] / "cache" / "community_dragon"
+DEFAULT_CACHE = CACHE_ROOT / "community_dragon"
 
 
 def patch_version(version: str) -> str:
@@ -25,7 +26,7 @@ def patch_version(version: str) -> str:
 
 def cached_catalog_version() -> str | None:
     """Use the last locally cached primary catalog when no gallery is open."""
-    manifest = Path(__file__).resolve().parents[2] / "cache" / "data_dragon" / "current.json"
+    manifest = CACHE_ROOT / "data_dragon" / "current.json"
     try:
         version = json.loads(manifest.read_bytes())
         patch_version(version)

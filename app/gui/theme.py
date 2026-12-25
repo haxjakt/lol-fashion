@@ -5,7 +5,9 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QApplication
 
-DEFAULT_THEME_PATH = Path(__file__).resolve().parents[2] / "themes" / "default.qss"
+from app.paths import theme_path
+
+DEFAULT_THEME_PATH = theme_path()
 logger = logging.getLogger(__name__)
 
 
