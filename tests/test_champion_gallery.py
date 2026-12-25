@@ -164,18 +164,23 @@ def test_refresh_keeps_columns_and_resize_reflows(application, tmp_path, monkeyp
         wait_for_load(application, window.gallery)
         application.processEvents()
         columns = window.gallery._columns
-        assert columns == 5
+        # Qt styles and scrollbar widths differ between Windows and Linux.
+        assert 1 < columns < len(window.gallery.cards)
 
         window.gallery.refresh_button.click()
         wait_for_load(application, window.gallery)
         application.processEvents()
         assert window.gallery._columns == columns
-        sixth = window.gallery.cards[5]
-        position = window.gallery.grid.getItemPosition(window.gallery.grid.indexOf(sixth))
+        first_card_in_second_row = list(window.gallery.cards.values())[columns]
+        position = window.gallery.grid.getItemPosition(
+            window.gallery.grid.indexOf(first_card_in_second_row)
+        )
         assert position[:2] == (1, 0)
 
-        window.resize(780, 650)
-        application.processEvents()
-        application.processEvents()
+        window.resize(700, 650)
+        deadline = time.monotonic() + 5
+        while window.gallery._columns >= columns and time.monotonic() < deadline:
+            application.processEvents()
+            time.sleep(0.005)
         assert window.gallery._columns < columns
         window.close()
