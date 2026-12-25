@@ -1,0 +1,4 @@
+# Install with: python -m pip install -r requirements-dev.txt
+# Run tests with: python -m pytest
+-r requirements.txt
+pytest>=7,<9
