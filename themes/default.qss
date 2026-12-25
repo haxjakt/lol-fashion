@@ -1,0 +1,224 @@
+/* Edit these values and restart the application to apply your changes. */
+QMainWindow {
+    background-color: #101725;
+    color: #e8dfc8;
+}
+
+QWidget#accountSidebar, QWidget#mainContent {
+    background-color: #101725;
+    color: #e8dfc8;
+}
+
+QMenuBar, QMenu {
+    background-color: #1e3045;
+    color: #e8dfc8;
+}
+
+QMenuBar::item:selected, QMenu::item:selected {
+    background-color: #304760;
+}
+
+QGroupBox {
+    color: #e8dfc8;
+    border: 1px solid #52647a;
+    border-radius: 6px;
+    margin-top: 12px;
+    padding: 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 3px;
+}
+
+QLabel {
+    color: #e8dfc8;
+}
+
+QLabel#accountTitle {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+QDialog {
+    background-color: #101725;
+    color: #e8dfc8;
+}
+
+QToolButton#accountsToggle, QToolButton#friendsToggle {
+    background-color: #1e3045;
+    color: #e8dfc8;
+    border: 1px solid #52647a;
+    border-radius: 4px;
+    padding: 6px;
+    text-align: left;
+    font-weight: bold;
+}
+
+QToolButton#accountsToggle:hover, QToolButton#friendsToggle:hover {
+    background-color: #304760;
+}
+
+QListWidget#personalAccountList, QListWidget#friendAccountList, QLineEdit {
+    background-color: #1e3045;
+    color: #e8dfc8;
+    border: 1px solid #52647a;
+    border-radius: 4px;
+}
+
+QListWidget#personalAccountList::item, QListWidget#friendAccountList::item {
+    padding: 6px;
+}
+
+QListWidget#personalAccountList::item:selected, QListWidget#friendAccountList::item:selected {
+    background-color: #304760;
+    color: #e8dfc8;
+}
+
+QPushButton {
+    background-color: #1e3045;
+    color: #e8dfc8;
+    border: 1px solid #52647a;
+    border-radius: 4px;
+    padding: 6px 12px;
+}
+
+QPushButton:hover {
+    background-color: #304760;
+}
+
+QPushButton:disabled {
+    color: #8290a1;
+}
+
+QSplitter::handle {
+    background-color: #52647a;
+    width: 3px;
+}
+
+QScrollArea#championScroll, QScrollArea#championScroll > QWidget > QWidget {
+    background-color: #101725;
+    border: none;
+}
+
+QFrame#championCard {
+    border-radius: 6px;
+}
+
+/* Collection colors can also be used by future skin views. */
+QWidget[collectionState="unowned"] {
+    background-color: #30343b;
+    border: 1px solid #59616b;
+}
+
+QWidget[collectionState="owned"] {
+    background-color: #1e3045;
+    border: 1px solid #547ba0;
+}
+
+QWidget[collectionState="craftable"] {
+    background-color: #69452c;
+    border: 1px solid #b47a3c;
+}
+
+QLabel#championIcon {
+    background-color: #101725;
+    border: 1px solid #52647a;
+    border-radius: 4px;
+}
+
+QLineEdit {
+    padding: 6px 8px;
+}
+
+QScrollBar:vertical {
+    background: #101725;
+    width: 12px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background: #52647a;
+    min-height: 24px;
+    border-radius: 4px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+QToolButton#accountBreadcrumb, QToolButton#championBreadcrumb {
+    background: transparent;
+    color: #a7bfd8;
+    border: none;
+    padding: 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+QToolButton#accountBreadcrumb:hover, QToolButton#championBreadcrumb:hover {
+    color: #e8dfc8;
+    text-decoration: underline;
+}
+
+QLabel#skinSplash {
+    background-color: #101725;
+    border: 1px solid #52647a;
+    border-radius: 6px;
+}
+
+QCheckBox {
+    color: #e8dfc8;
+    spacing: 6px;
+}
+
+QTableWidget#skinTable, QTableWidget#skinSetsTable, QTableWidget#skinSetMembersTable {
+    background-color: #101725;
+    color: #e8dfc8;
+    gridline-color: #52647a;
+    border: 1px solid #52647a;
+}
+
+QHeaderView::section {
+    background-color: #1e3045;
+    color: #e8dfc8;
+    border: 1px solid #52647a;
+    padding: 6px;
+}
+
+QComboBox {
+    color: #e8dfc8;
+    border: 1px solid #52647a;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #1e3045;
+    color: #e8dfc8;
+    selection-background-color: #304760;
+}
+
+QLabel#customSetLabel {
+    background-color: #3e3155;
+    color: #eadcf7;
+    border: 1px solid #80639e;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+QPushButton#deleteSetButton {
+    background-color: #8b3039;
+    color: #fff0ef;
+    border: 1px solid #c65a62;
+}
+
+QPushButton#deleteSetButton:hover {
+    background-color: #a63a45;
+}
